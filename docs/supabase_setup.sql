@@ -57,6 +57,10 @@ DROP POLICY IF EXISTS "Allow anon update student_progress" ON public.student_pro
 CREATE POLICY "Allow anon update student_progress"
   ON public.student_progress FOR UPDATE TO anon USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "Allow anon delete student_progress" ON public.student_progress;
+CREATE POLICY "Allow anon delete student_progress"
+  ON public.student_progress FOR DELETE TO anon USING (true);
+
 DROP POLICY IF EXISTS "Allow anon select evaluation_logs" ON public.evaluation_logs;
 CREATE POLICY "Allow anon select evaluation_logs"
   ON public.evaluation_logs FOR SELECT TO anon USING (true);
@@ -64,6 +68,10 @@ CREATE POLICY "Allow anon select evaluation_logs"
 DROP POLICY IF EXISTS "Allow anon insert evaluation_logs" ON public.evaluation_logs;
 CREATE POLICY "Allow anon insert evaluation_logs"
   ON public.evaluation_logs FOR INSERT TO anon WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow anon delete evaluation_logs" ON public.evaluation_logs;
+CREATE POLICY "Allow anon delete evaluation_logs"
+  ON public.evaluation_logs FOR DELETE TO anon USING (true);
 
 -- 4. Storage Bucket untuk Karya PNG Modul 2
 INSERT INTO storage.buckets (id, name, public)
@@ -88,6 +96,6 @@ CREATE POLICY "Allow anon update modul2-karya"
 
 -- 5. Grant Privileges eksplisit untuk role anon (wajib di beberapa versi Supabase baru)
 GRANT USAGE ON SCHEMA public TO anon;
-GRANT SELECT, INSERT, UPDATE ON TABLE public.student_progress TO anon;
-GRANT SELECT, INSERT ON TABLE public.evaluation_logs TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.student_progress TO anon;
+GRANT SELECT, INSERT, DELETE ON TABLE public.evaluation_logs TO anon;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon;

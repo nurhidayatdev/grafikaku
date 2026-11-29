@@ -66,6 +66,9 @@
     .btn-primary { background: var(--green); }
     .btn-pink { background: var(--pink); }
     .btn-blue { background: var(--blue); }
+    .btn-danger { background: #FF6B6B; color: var(--black); }
+    .btn-danger:hover { background: #FA5252; color: #FFFFFF; }
+    .btn-sm { padding: 4px 10px; font-size: 12px; border-width: 2px; }
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -214,10 +217,11 @@
                 <th>Modul 2 (Karya)</th>
                 <th>Modul 3</th>
                 <th>Terakhir Update</th>
+                <th style="text-align: center;">Aksi</th>
               </tr>
             </thead>
             <tbody id="studentTableBody">
-              <tr><td colspan="10" style="text-align: center;">Memuat data...</td></tr>
+              <tr><td colspan="11" style="text-align: center;">Memuat data...</td></tr>
             </tbody>
           </table>
         </div>
@@ -238,6 +242,33 @@
       <div style="display:flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
         <span id="artworkModalFile" style="font-size: 13px; font-weight: 700;"></span>
         <a id="artworkDownloadLink" href="#" target="_blank" download class="btn btn-primary">Unduh PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus Data Siswa -->
+  <div id="deleteModal" class="modal-backdrop" onclick="if(event.target===this) closeDeleteModal()">
+    <div class="card" style="max-width: 480px; width: 100%; margin: 0; border: 3px solid var(--black); box-shadow: 6px 6px 0px #000;">
+      <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 2px solid var(--black); padding-bottom: 10px;">
+        <h3 style="margin:0; font-size: 18px; color: #DC2626; display: flex; align-items: center; gap: 8px;">
+          ⚠️ Konfirmasi Hapus Data
+        </h3>
+        <button class="btn btn-sm" onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <p style="font-size: 14px; line-height: 1.6; margin-bottom: 16px;">
+        Apakah Bapak/Ibu guru yakin ingin menghapus data progres dan evaluasi siswa:
+      </p>
+      <div style="background: #FFF5F5; border: 2px solid var(--black); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;">
+        <div style="font-size: 15px; font-weight: 800; color: var(--black);" id="delTargetNama">-</div>
+        <div style="font-size: 13px; color: #475569; margin-top: 4px;" id="delTargetKelas">-</div>
+      </div>
+      <p style="font-size: 12.5px; color: #DC2626; font-weight: 700; margin-bottom: 20px;">
+        *Tindakan ini permanen di database Supabase dan tidak dapat dibatalkan.
+      </p>
+      <div id="deleteFeedback" style="display:none; margin-bottom: 14px; font-size: 13px; font-weight: 700; padding: 10px; border-radius: 8px; border: 2px solid var(--black);"></div>
+      <div style="display:flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn" onclick="closeDeleteModal()" id="btnCancelDelete">Batal</button>
+        <button type="button" class="btn btn-danger" onclick="executeDeleteStudent()" id="btnConfirmDelete">🗑️ Ya, Hapus Data</button>
       </div>
     </div>
   </div>
@@ -266,13 +297,13 @@
       const tbody = document.getElementById('studentTableBody');
       if (!cfg.url || !cfg.anonKey || typeof window.supabase === 'undefined') {
         document.getElementById('configWarning').style.display = 'block';
-        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;">Supabase belum dikonfigurasi.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;">Supabase belum dikonfigurasi.</td></tr>';
         return;
       }
 
       document.getElementById('configWarning').style.display = 'none';
       const client = window.supabase.createClient(cfg.url, cfg.anonKey);
-      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;">Memuat data dari Supabase...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;">Memuat data dari Supabase...</td></tr>';
 
       const { data, error } = await client
         .from('student_progress')
@@ -280,7 +311,7 @@
         .order('updated_at', { ascending: false });
 
       if (error) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:red;">Gagal memuat: ${error.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; color:red;">Gagal memuat: ${error.message}</td></tr>`;
         return;
       }
 
@@ -321,7 +352,7 @@
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;">Belum ada data siswa yang sesuai.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;">Belum ada data siswa yang sesuai.</td></tr>';
         return;
       }
 
@@ -355,6 +386,9 @@
             <td>${m2Cell}</td>
             <td>${m3Pill}</td>
             <td style="font-size:12px;">${updated}</td>
+            <td style="text-align: center; white-space: nowrap;">
+              <button class="btn btn-danger btn-sm" onclick="openDeleteStudentModal('${encodeURIComponent(r.student_key)}', '${encodeURIComponent(r.nama)}', '${encodeURIComponent(r.kelas)}')">🗑️ Hapus</button>
+            </td>
           </tr>
         `;
       }).join('');
@@ -369,6 +403,110 @@
       document.getElementById('artworkModalImg').src = url;
       document.getElementById('artworkDownloadLink').href = url;
       document.getElementById('artworkModal').classList.add('open');
+    }
+
+    let activeDeleteKey = null;
+
+    function openDeleteStudentModal(keyEnc, namaEnc, kelasEnc) {
+      activeDeleteKey = decodeURIComponent(keyEnc);
+      const nama = decodeURIComponent(namaEnc);
+      const kelas = decodeURIComponent(kelasEnc);
+
+      document.getElementById('delTargetNama').textContent = nama;
+      document.getElementById('delTargetKelas').textContent = `Kelas: ${kelas}`;
+      const fb = document.getElementById('deleteFeedback');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      const btn = document.getElementById('btnConfirmDelete');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🗑️ Ya, Hapus Data';
+      }
+      document.getElementById('deleteModal').classList.add('open');
+    }
+
+    function closeDeleteModal() {
+      activeDeleteKey = null;
+      const modal = document.getElementById('deleteModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    async function executeDeleteStudent() {
+      if (!activeDeleteKey) return;
+      const cfg = window.GRAFIKAKU_SUPABASE_CONFIG || {};
+      const fb = document.getElementById('deleteFeedback');
+      const btn = document.getElementById('btnConfirmDelete');
+      const cancelBtn = document.getElementById('btnCancelDelete');
+
+      if (!cfg.url || !cfg.anonKey || typeof window.supabase === 'undefined') {
+        alert('Supabase belum terkonfigurasi dengan benar.');
+        return;
+      }
+
+      const client = window.supabase.createClient(cfg.url, cfg.anonKey);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Menghapus...';
+      }
+      if (cancelBtn) cancelBtn.disabled = true;
+
+      try {
+        // 1. Hapus dari evaluation_logs jika ada
+        await client
+          .from('evaluation_logs')
+          .delete()
+          .eq('student_key', activeDeleteKey);
+
+        // 2. Hapus dari student_progress
+        const { error } = await client
+          .from('student_progress')
+          .delete()
+          .eq('student_key', activeDeleteKey);
+
+        if (error) {
+          if (fb) {
+            fb.style.display = 'block';
+            fb.style.background = '#FFE4E6';
+            fb.style.color = '#B91C1C';
+            fb.textContent = 'Gagal menghapus: ' + error.message;
+          }
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Coba Lagi';
+          }
+          if (cancelBtn) cancelBtn.disabled = false;
+          return;
+        }
+
+        if (fb) {
+          fb.style.display = 'block';
+          fb.style.background = '#DEF7EC';
+          fb.style.color = '#03543F';
+          fb.textContent = '✓ Data berhasil dihapus dari database.';
+        }
+
+        setTimeout(() => {
+          closeDeleteModal();
+          if (cancelBtn) cancelBtn.disabled = false;
+          loadDashboardData();
+        }, 600);
+
+      } catch (err) {
+        console.error('Error saat hapus siswa:', err);
+        if (fb) {
+          fb.style.display = 'block';
+          fb.style.background = '#FFE4E6';
+          fb.style.color = '#B91C1C';
+          fb.textContent = 'Terjadi kesalahan: ' + String(err);
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Coba Lagi';
+        }
+        if (cancelBtn) cancelBtn.disabled = false;
+      }
     }
 
     function exportDashboardCSV() {
