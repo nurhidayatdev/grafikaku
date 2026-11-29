@@ -142,7 +142,7 @@ Referensi lengkap: [`design_system.md`](./design_system.md)
 | F04 | Modul 1 — Checkpoint kuis per prinsip (gated) | ✅ Done | Nailha |
 | F05 | Modul 1 — Shuffled MCQ per sesi | ✅ Done | Nailha |
 | F06 | Modul 1 — Banner selesai → CTA ke Latihan | ✅ Done | Nailha |
-| F07 | Modul 2 — SOP software switcher (PS/CDR/Canva) | ✅ Done | Islatul |
+| F07 | Modul 2 — SOP software Photoshop & video praktik | ✅ Done | Islatul |
 | F08 | Modul 2 — Sistem submit/upload tugas + rubrik | ✅ Done | Islatul |
 | F09 | Latihan Interaktif (soal drag, highlight, dsb.) | ✅ Done | Nur |
 | F10 | Modul 3 — Diagram alur produksi F08 | ✅ Done | Islatul |
@@ -186,7 +186,7 @@ Referensi lengkap: [`design_system.md`](./design_system.md)
 **Tujuan:** Siswa mampu mengikuti SOP penggunaan software desain grafis.
 
 **Komponen:**
-- **Software Switcher:** Tab pilihan Adobe Photoshop / CorelDRAW / Canva
+- **SOP Software:** Fokus Adobe Photoshop (persiapan kanvas, penataan shape tumbler, dan ekspor)
 - **SOP Steps:** Langkah-langkah terstruktur per software (renderSoftwareSteps)
 - **Video Tutorial:** Embed video demonstrasi
 - **Download Lembar Kerja:** Tombol unduh AS10
@@ -288,7 +288,7 @@ renderGlossary()                    // Render daftar istilah
 
 ### Konten
 - [x] 9 prinsip desain dengan soal MCQ unik
-- [x] SOP 3 software (Photoshop, CorelDRAW, Canva)
+- [x] SOP Adobe Photoshop terstruktur
 - [x] Alur produksi F08 (diagram flowchart)
 - [x] Tabel perbandingan media cetak vs digital
 - [x] 10 soal kuis akhir dengan glosarium

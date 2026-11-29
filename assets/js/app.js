@@ -1408,7 +1408,7 @@ function closeModalOnBackdrop(e, modalId) {
   }
 }
 
-// --- Modul 2 Multi-Software SOP & Submission System (TP 2) ---
+// --- Modul 2 SOP & Submission System (TP 2: Adobe Photoshop) ---
 let currentSelectedSoftware = 'photoshop';
 let currentSubmissionFile = null;
 
@@ -1420,59 +1420,25 @@ const softwareStepsData = {
     { title: "Langkah 4: Tata Tipografi & Kontras", text: "Pilih <code>Horizontal Type Tool (T)</code> untuk menulis judul dan ajakan aksi (CTA). Gunakan palet warna kontras agar teks mudah dibaca." },
     { title: "Langkah 5: Periksa Hierarki & Simpan Master", text: "Pastikan margin tepi aman dari potongan. Tekan <code>Ctrl + S</code> kembali untuk menyimpan perubahan pada berkas master PSD." },
     { title: "Langkah 6: Ekspor ke Format PNG", text: "Pilih menu <em>File > Export > Export As PNG</em>. Pastikan resolusi akhir tepat 1080 × 1350 piksel, lalu simpan dengan nama <code>M2_Nama_Kelas.png</code>." }
-  ],
-  coreldraw: [
-    { title: "Langkah 1: Dokumen Baru CorelDRAW", text: "Buka CorelDRAW, klik <code>New Document</code>. Pilih satuan <em>Pixels</em>, ukuran 1080 × 1350 px, mode warna RGB, dan resolusi render 150 DPI." },
-    { title: "Langkah 2: Simpan Master CDR", text: "Pilih menu <em>File > Save As</em>, simpan sebagai CorelDRAW (*.CDR) dengan nama <code>M2_Nama_Kelas.cdr</code>." },
-    { title: "Langkah 3: Desain Bentuk Tumbler", text: "Gunakan <code>Rectangle Tool (F6)</code> dan <code>Shape Tool (F10)</code> untuk melengkungkan sudut botol tumbler, susun komponen badan dan tutup botol." },
-    { title: "Langkah 4: Tambahkan Teks & Tata Letak", text: "Gunakan <code>Text Tool (F8)</code> untuk menyusun teks headline promosi. Atur perataan (alignment) terpusat atau rata kiri." },
-    { title: "Langkah 5: Simpan Proyek Master", text: "Tekan <code>Ctrl + S</code> untuk memastikan seluruh kurva vektor tersimpan utuh di berkas CDR." },
-    { title: "Langkah 6: Ekspor Berkas PNG", text: "Pilih menu <em>File > Export (Ctrl + E)</em>, pilih format <strong>PNG - Portable Network Graphics</strong>, centang <em>Export Selected Only</em> bila perlu." }
-  ],
-  canva: [
-    { title: "Langkah 1: Buat Desain Ukuran Khusus", text: "Klik tombol <code>Buat Desain (Custom Size)</code>. Masukkan ukuran lebar 1080 px dan tinggi 1350 px (rasio 4:5 Instagram Portrait)." },
-    { title: "Langkah 2: Beri Nama Proyek Desain", text: "Ubah nama dokumen di bilah atas Canva menjadi <code>M2_Nama_Kelas_Tumbler</code>." },
-    { title: "Langkah 3: Rangkai Elemen Tumbler", text: "Buka menu <code>Elemen > Bentuk</code> untuk menyusun tumbler geometris, atau unggah file bahan <code>AS10</code> melalui tab Unggahan." },
-    { title: "Langkah 4: Tambahkan Judul & Body Text", text: "Pilih menu <code>Teks</code>, gunakan gaya huruf sans-serif tebal untuk judul utama dan ukuran lebih kecil untuk keterangan." },
-    { title: "Langkah 5: Periksa Posisi & Jeda Margin", text: "Pilih <em>File > Pengaturan Tampilan > Tampilkan Margin</em> untuk menjamin desain tidak terlalu mepet ke tepi." },
-    { title: "Langkah 6: Unduh Hasil Format PNG", text: "Klik tombol <code>Bagikan > Unduh</code>, pilih Jenis File <strong>PNG</strong>, pastikan ukuran 1080 × 1350 px, lalu klik Unduh." }
   ]
 };
 
 const softwareVideoData = {
   photoshop: {
     name: "Adobe Photoshop",
-    embedUrl: "https://www.youtube.com/embed/HnkK9XuimhA",
-    caption: "Video tutorial SOP Adobe Photoshop: pembuatan dokumen 1080 × 1350 px, penataan layer/shape tumbler, dan ekspor PNG."
-  },
-  coreldraw: {
-    name: "CorelDRAW",
-    embedUrl: "https://www.youtube.com/embed/8GMCpXM_NFM",
-    caption: "Video tutorial SOP CorelDRAW: setup page 1080 × 1350 px, pembuatan objek vektor tumbler, dan ekspor format PNG."
-  },
-  canva: {
-    name: "Canva",
-    embedUrl: "https://www.youtube.com/embed/yfKpkN01NNo",
-    caption: "Video tutorial SOP Canva: custom size 1080 × 1350 px, penataan elemen grafis tumbler, dan unduh berkas PNG."
+    embedUrl: "https://www.youtube.com/embed/ciTHFfG-Z0Q",
+    caption: "Video tutorial SOP Adobe Photoshop: pembuatan dokumen 1080 × 1350 px, penataan layer/shape tumbler, dan ekspor format PNG."
   }
 };
 
 function selectSoftwareView(software) {
-  currentSelectedSoftware = software;
-  const btnPs = document.getElementById('btnSoftwarePs');
-  const btnCdr = document.getElementById('btnSoftwareCdr');
-  const btnCanva = document.getElementById('btnSoftwareCanva');
-
-  if (btnPs) btnPs.classList.toggle('active', software === 'photoshop');
-  if (btnCdr) btnCdr.classList.toggle('active', software === 'coreldraw');
-  if (btnCanva) btnCanva.classList.toggle('active', software === 'canva');
-
-  updateTutorialVideo(software);
+  currentSelectedSoftware = 'photoshop';
+  updateTutorialVideo('photoshop');
   renderSoftwareSteps();
 }
 
 function updateTutorialVideo(software) {
-  const vData = softwareVideoData[software] || softwareVideoData.photoshop;
+  const vData = softwareVideoData.photoshop;
   const iframe = document.getElementById('tutorialVideoIframe');
   const caption = document.getElementById('tutorialVideoCaption');
   const badge = document.getElementById('activeVideoSoftwareBadge');

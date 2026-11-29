@@ -110,7 +110,7 @@
               </span>
             </div>
             <h3 class="mod-title">Modul 2: Software Desain Grafis</h3>
-            <p class="mod-desc">Praktik antarmuka &amp; fitur dasar Adobe Photoshop, Canva, dan CorelDRAW sesuai SOP pembuatan, penyimpanan, serta ekspor karya.</p>
+            <p class="mod-desc">Praktik antarmuka &amp; fitur dasar Adobe Photoshop sesuai SOP pembuatan, penyimpanan, serta ekspor karya.</p>
           </div>
           <div class="mod-prog-box">
             <div class="mod-prog-label">
@@ -177,7 +177,7 @@
           <li><strong>Baca tujuan dan teks singkat</strong> pada setiap halaman sebelum masuk ke contoh visual.</li>
           <li><strong>Amati gambar dan jelaskan bukti visual</strong> sebelum menyebut atau menyimpulkan prinsipnya.</li>
           <li><strong>Kerjakan latihan</strong>, cermati umpan balik langsung, dan ulangi materi yang belum dipahami.</li>
-          <li><strong>Kerjakan praktik mandiri di luar web</strong> melalui satu software pilihan (Photoshop, Canva, atau CorelDRAW).</li>
+          <li><strong>Kerjakan praktik mandiri di luar web</strong> melalui software Adobe Photoshop.</li>
           <li><strong>Simpan berkas kerja dan ekspor format PNG</strong> untuk dinilai oleh guru sebagai bukti kompetensi.</li>
           <li><strong>Gunakan kuis untuk menguji konsep</strong>; kuis melengkapi dan tidak menggantikan bukti keterampilan karya.</li>
         </ol>
@@ -222,7 +222,7 @@
             <span class="tp-badge">TP 2</span>
             <span class="tp-target">&rarr; Modul 2</span>
           </div>
-          <p>Peserta didik mampu mengoperasikan fitur dasar perangkat lunak desain grafis (Photoshop/Canva/CorelDRAW) sesuai prosedur untuk membuat dan menyimpan objek grafis sederhana.</p>
+          <p>Peserta didik mampu mengoperasikan fitur dasar perangkat lunak desain grafis Adobe Photoshop sesuai prosedur untuk membuat dan menyimpan objek grafis sederhana.</p>
         </div>
 
         <div class="tp-box">
@@ -479,11 +479,11 @@
         </div>
 
         <p class="small" style="line-height: 1.65; margin-bottom: 24px; font-size: 15px; color: var(--text-muted);">
-          Pelajari area kerja software desain grafis (Photoshop, Canva, atau CorelDRAW). Pilih satu software utama yang tersedia di lab komputer sekolah Anda.
+          Pelajari area kerja software desain grafis Adobe Photoshop dan ikuti tahapan standar operasional prosedur (SOP) pembuatan dokumen hingga ekspor karya.
         </p>
 
         <!-- F05: Bagian Antarmuka Software Berlabel Interaktif -->
-        <h3 style="color: var(--black); margin-bottom: 10px; font-weight: 800; font-size: 19px;">1. Eksplorasi Antarmuka Kerja Software (F05)</h3>
+        <h3 style="color: var(--black); margin-bottom: 10px; font-weight: 800; font-size: 19px;">1. Eksplorasi Antarmuka Kerja Adobe Photoshop (F05)</h3>
         <p class="small" style="margin-bottom: 14px; color: var(--text-muted);">Klik salah satu bagian panel di bawah untuk melihat nama komponen dan fungsi kerjanya:</p>
         
         <div class="m2-interface-grid">
@@ -504,7 +504,7 @@
 
         <!-- F07: Video Panduan Tertanam (Embedded) -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-          <h3 style="color: var(--black); margin: 0; font-weight: 800; font-size: 19px;">2. Video Panduan Praktik Tertanam (F07)</h3>
+          <h3 style="color: var(--black); margin: 0; font-weight: 800; font-size: 19px;">2. Video Panduan Praktik Photoshop (F07)</h3>
           <span id="activeVideoSoftwareBadge" class="status-pill open" style="background: var(--yellow); color: var(--black); font-size: 12px; font-weight: 800; border: 2px solid var(--black);">
             Adobe Photoshop
           </span>
@@ -512,32 +512,26 @@
         <div class="m2-video-frame">
           <div style="max-width: 720px; margin: 0 auto; aspect-ratio: 16/9; background:#000000; border-radius:12px; border: 2.5px solid var(--black); box-shadow: var(--shadow-sm); position:relative; overflow:hidden;">
             <iframe id="tutorialVideoIframe"
-              src="https://www.youtube.com/embed/HnkK9XuimhA"
-              title="Video Tutorial Praktik Software Desain"
+              src="https://www.youtube.com/embed/ciTHFfG-Z0Q"
+              title="Video Tutorial Praktik Adobe Photoshop"
               style="width:100%; height:100%; border:0;"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen>
             </iframe>
           </div>
           <p id="tutorialVideoCaption" class="small" style="color:#FFFFFF; margin-top:12px; margin-bottom:0; font-weight: 600;">
-            Video tutorial SOP Adobe Photoshop: pembuatan dokumen 1080 &times; 1350 px, penataan layer/shape tumbler, dan ekspor PNG.
+            Video tutorial SOP Adobe Photoshop: pembuatan dokumen 1080 &times; 1350 px, penataan layer/shape tumbler, dan ekspor format PNG.
           </p>
         </div>
 
         <!-- F06: Panduan Software Bertahap Sesuai SOP -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 12px;">
-          <h3 style="color: var(--black); margin: 0; font-size: 19px; font-weight: 800;">3. Panduan Langkah Bertahap SOP (F06)</h3>
-          <!-- Software Switcher -->
-          <div class="toggle-btn-group" id="softwareToggleGroup">
-            <button class="toggle-btn active" id="btnSoftwarePs" onclick="selectSoftwareView('photoshop')">Adobe Photoshop</button>
-            <button class="toggle-btn" id="btnSoftwareCdr" onclick="selectSoftwareView('coreldraw')">CorelDRAW</button>
-            <button class="toggle-btn" id="btnSoftwareCanva" onclick="selectSoftwareView('canva')">Canva</button>
-          </div>
+          <h3 style="color: var(--black); margin: 0; font-size: 19px; font-weight: 800;">3. Panduan Langkah Bertahap SOP Photoshop (F06)</h3>
         </div>
 
         <div class="m2-steps-card">
           <div id="softwareStepsContent">
-            <!-- Rendered dynamically based on selected software -->
+            <!-- Rendered dynamically based on Photoshop SOP -->
           </div>
         </div>
 
