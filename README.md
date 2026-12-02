@@ -2,6 +2,10 @@
 
 **GrafikaKu** adalah media pembelajaran interaktif berbasis web (*Single Page Application*) untuk siswa **Kelas XI SMK jurusan Desain Komunikasi Visual (DKV)** pada Kurikulum Merdeka (Fase F). Aplikasi ini dirancang dengan gaya visual **Neo-Brutalism / Retro Pop** yang kontras dan responsif, serta dilengkapi **Dashboard Monitoring Guru** berbasis **Supabase** untuk memantau progres belajar, skor evaluasi, dan karya praktik siswa secara *real-time*.
 
+### 🌐 Akses Live (Hosting Vercel)
+- **Halaman Siswa:** https://grafikaku.vercel.app/
+- **Dashboard Monitoring Guru:** https://grafikaku.vercel.app/guru.html *(PIN default: `2026`)*
+
 ---
 
 ## ✨ Fitur Utama
@@ -60,28 +64,18 @@ grafikaku/
 
 ---
 
-## 🚀 Cara Menjalankan & Konfigurasi
+## 🚀 Cara Mengakses & Konfigurasi
 
-1. **Jalankan secara lokal:**
+1. **Akses Langsung (Online):**
+   - Buka **https://grafikaku.vercel.app/** untuk halaman belajar siswa.
+   - Buka **https://grafikaku.vercel.app/guru.html** untuk Dashboard Monitoring Guru (masukkan PIN, default: `2026`).
+2. **Menjalankan Secara Lokal (Opsional untuk Pengembangan):**
    Buka `index.html` menggunakan Live Server (VS Code) atau server statis lokal lainnya.
-2. **Aktifkan Database Supabase (untuk Monitoring Guru):**
+3. **Konfigurasi Database Supabase:**
    - Buat project di [supabase.com](https://supabase.com).
    - Buka **SQL Editor → New Query**, jalankan seluruh isi skrip [`docs/supabase_setup.sql`](docs/supabase_setup.sql).
    - Buka **Project Settings → API Keys**, salin **Project URL** dan **Publishable key** ke file [`assets/js/supabase_config.js`](assets/js/supabase_config.js).
    - Ubah `teacherPin` pada `assets/js/supabase_config.js` bila diperlukan (default: `2026`).
-3. **Akses Dashboard Guru:**
-   Buka `guru.html` (atau klik tautan *Dashboard Guru* di footer halaman utama) dan masukkan PIN.
-
----
-
-## 📚 Dokumentasi & Instrumen Terkait
-
-- [`Buku_Penggunaan_Sistem_GrafikaKu.md`](Buku_Penggunaan_Sistem_GrafikaKu.md) — Buku panduan penggunaan sistem untuk siswa dan guru.
-- [`STRUKTUR_DIREKTORI.md`](STRUKTUR_DIREKTORI.md) — Penjelasan rinci struktur berkas inti proyek.
-- [`design_system.md`](design_system.md) — Panduan desain visual Neo-Brutalism.
-- [`project_context.md`](project_context.md) — Ringkasan teknis dan status fitur.
-- [`instrumen_test_case_functional_suitability.md`](instrumen_test_case_functional_suitability.md) — Instrumen *test case* ISO/IEC 25010 (*Functional Completeness* & *Correctness*).
-- [`Instrumen_B_Validasi_Fungsi_Guru_GrafikaKu.docx`](Instrumen_B_Validasi_Fungsi_Guru_GrafikaKu.docx) — Lembar validasi fungsi media oleh guru.
 
 ---
 
